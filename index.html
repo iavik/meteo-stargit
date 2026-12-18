@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
+        <meta name="theme-color" content="#F1F5F9" />
+        <meta
+            name="description"
+            content="Meteo Star* — температура воздуха и по ощущениям: ближайшие часы, графики вперёд от текущего момента и прогноз на 7 дней."
+        />
+        <title>Meteo Star* — температура воздуха и по ощущениям</title>
+        <link
+            rel="icon"
+            href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>"
+        />
+        <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
+        <link rel="manifest" href="manifest.json" />
+        <link rel="stylesheet" href="css/style.css" />
+        <link rel="stylesheet" href="css/mobile.css" />
+
+        <script src="js/data.js" defer></script>
+        <script src="js/icons.js" defer></script>
+        <script src="js/charts.js" defer></script>
+        <script src="js/ui.js" defer></script>
+        <script src="js/app.js" defer></script>
+    </head>
+    <body data-theme="light" data-sky="cloudy">
+        <svg class="svg-defs" aria-hidden="true">
+            <defs>
+                <linearGradient id="paint-logo" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#1D4E82" />
+                    <stop offset="0.6" stop-color="#2C6FB5" />
+                    <stop offset="1" stop-color="#3E8E9C" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-star"
+                    gradientUnits="userSpaceOnUse"
+                    x1="22"
+                    y1="6"
+                    x2="44"
+                    y2="26"
+                >
+                    <stop offset="0" stop-color="#F7D77E" />
+                    <stop offset="1" stop-color="#D08A22" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-sun"
+                    gradientUnits="userSpaceOnUse"
+                    x1="12"
+                    y1="4"
+                    x2="52"
+                    y2="56"
+                >
+                    <stop offset="0" stop-color="#F9DE8C" />
+                    <stop offset="0.55" stop-color="#E8B23C" />
+                    <stop offset="1" stop-color="#D07A22" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-moon"
+                    gradientUnits="userSpaceOnUse"
+                    x1="14"
+                    y1="12"
+                    x2="50"
+                    y2="48"
+                >
+                    <stop offset="0" stop-color="#EEF3F9" />
+                    <stop offset="1" stop-color="#A6B9D0" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-cloud"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="12"
+                    x2="0"
+                    y2="52"
+                >
+                    <stop offset="0" stop-color="#FFFFFF" />
+                    <stop offset="1" stop-color="#BFCFE0" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-cloud-dark"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="12"
+                    x2="0"
+                    y2="52"
+                >
+                    <stop offset="0" stop-color="#BCCBDB" />
+                    <stop offset="1" stop-color="#75889E" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-rain"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="36"
+                    x2="0"
+                    y2="64"
+                >
+                    <stop offset="0" stop-color="#8CC0EA" />
+                    <stop offset="1" stop-color="#1D4E82" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-snow"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="38"
+                    x2="0"
+                    y2="62"
+                >
+                    <stop offset="0" stop-color="#FFFFFF" />
+                    <stop offset="1" stop-color="#79A6CE" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-bolt"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="34"
+                    x2="0"
+                    y2="64"
+                >
+                    <stop offset="0" stop-color="#F2C94C" />
+                    <stop offset="1" stop-color="#C9701F" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-wind"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="0"
+                    x2="24"
+                    y2="24"
+                >
+                    <stop offset="0" stop-color="#3E8E9C" />
+                    <stop offset="1" stop-color="#1D4E82" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-gauge"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="0"
+                    x2="24"
+                    y2="24"
+                >
+                    <stop offset="0" stop-color="#C79A4B" />
+                    <stop offset="1" stop-color="#A2542A" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-thermo"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="24"
+                    x2="24"
+                    y2="0"
+                >
+                    <stop offset="0" stop-color="#2C6FB5" />
+                    <stop offset="0.55" stop-color="#B08A2E" />
+                    <stop offset="1" stop-color="#A83A32" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-hum"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="24"
+                >
+                    <stop offset="0" stop-color="#8CC0EA" />
+                    <stop offset="1" stop-color="#2C6FB5" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-drop"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="24"
+                >
+                    <stop offset="0" stop-color="#7FB6E8" />
+                    <stop offset="1" stop-color="#1D4E82" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-solar"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="0"
+                    x2="24"
+                    y2="24"
+                >
+                    <stop offset="0" stop-color="#E8B23C" />
+                    <stop offset="1" stop-color="#C46A22" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-vision"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="0"
+                    x2="24"
+                    y2="24"
+                >
+                    <stop offset="0" stop-color="#5E9B79" />
+                    <stop offset="1" stop-color="#2C6152" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-night"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="0"
+                    x2="24"
+                    y2="24"
+                >
+                    <stop offset="0" stop-color="#EEF3F9" />
+                    <stop offset="1" stop-color="#A6B9D0" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-cloud-ui"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="4"
+                    x2="0"
+                    y2="20"
+                >
+                    <stop offset="0" stop-color="#DCE6F0" />
+                    <stop offset="1" stop-color="#8FA7C0" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-area"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="18"
+                    x2="0"
+                    y2="186"
+                >
+                    <stop offset="0" stop-color="#2C6FB5" stop-opacity="0.20" />
+                    <stop offset="1" stop-color="#3E8E9C" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient
+                    id="paint-prob"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="100"
+                    x2="0"
+                    y2="186"
+                >
+                    <stop offset="0" stop-color="#3E8E9C" stop-opacity="0.26" />
+                    <stop offset="1" stop-color="#3E8E9C" stop-opacity="0.03" />
+                </linearGradient>
+                <mask
+                    id="mask-moon"
+                    maskUnits="userSpaceOnUse"
+                    x1="0"
+                    y="0"
+                    width="64"
+                    height="64"
+                >
+                    <rect x="0" y="0" width="64" height="64" fill="#fff" />
+                    <circle cx="44" cy="18" r="14" fill="#000" />
+                </mask>
+            </defs>
+        </svg>
+
+        <div id="load-bar" class="load-bar" hidden></div>
+
+        <header class="topbar" id="topbar">
+            <div class="bar-inner">
+                <div class="bar-row">
+                    <div class="brand-slot">
+                        <a
+                            class="logo"
+                            href="./"
+                            aria-label="Meteo Star — на главную"
+                        >
+                            <span class="logo-badge">
+                                <svg
+                                    class="logo-mark"
+                                    viewBox="0 0 48 48"
+                                    aria-hidden="true"
+                                >
+                                    <rect
+                                        x="0"
+                                        y="0"
+                                        width="48"
+                                        height="48"
+                                        rx="14"
+                                        fill="url(#paint-logo)"
+                                    />
+                                    <g fill="#ffffff" opacity="0.95">
+                                        <circle cx="17" cy="31" r="7" />
+                                        <circle cx="25" cy="29" r="9" />
+                                        <rect
+                                            x="10"
+                                            y="31"
+                                            width="22"
+                                            height="8"
+                                            rx="4"
+                                        />
+                                    </g>
+                                    <path
+                                        class="logo-spark"
+                                        d="M33 6 L35.7 13.3 L43.5 13.6 L37.4 18.4 L39.5 25.9 L33 21.6 L26.5 25.9 L28.6 18.4 L22.5 13.6 L30.3 13.3 Z"
+                                        fill="url(#paint-star)"
+                                    />
+                                </svg>
+                            </span>
+                            <span class="logo-text"
+                                >Meteo<span class="logo-accent">Star</span
+                                ><span class="logo-star">*</span></span
+                            >
+                        </a>
+                        <button
+                            id="now-strip"
+                            class="now-strip"
+                            type="button"
+                            title="Вернуться к текущей погоде"
+                        ></button>
+                    </div>
+                    <div class="tools">
+                        <button
+                            id="theme-btn"
+                            class="tool"
+                            type="button"
+                            title="Тема оформления"
+                        >
+                            <span data-ico="sun"></span>
+                        </button>
+                        <button
+                            id="refresh-btn"
+                            class="tool"
+                            type="button"
+                            title="Обновить данные"
+                            aria-label="Обновить"
+                        >
+                            <span data-ico="refresh"></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="search">
+                    <form id="search-form" autocomplete="off">
+                        <span class="search-ico" data-ico="search"></span>
+                        <input
+                            id="search-input"
+                            type="text"
+                            placeholder="Город или посёлок…"
+                            aria-label="Поиск города"
+                        />
+                        <button type="submit" class="search-btn">Найти</button>
+                    </form>
+                    <ul id="suggestions" class="suggestions" hidden></ul>
+                </div>
+            </div>
+        </header>
+
+        <main class="wrap">
+            <div id="favorites" class="favorites" hidden></div>
+
+            <section class="panel hero reveal">
+                <div class="hero-head">
+                    <div class="hero-place">
+                        <h1 id="city-name">—</h1>
+                        <p id="place-meta" class="sub"></p>
+                    </div>
+                    <div class="hero-actions">
+                        <button
+                            id="share-btn"
+                            class="tool"
+                            type="button"
+                            title="Скопировать ссылку на эту погоду"
+                            aria-label="Поделиться"
+                        >
+                            <span data-ico="link"></span>
+                        </button>
+                        <button
+                            id="fav-btn"
+                            class="tool"
+                            type="button"
+                            title="Добавить в избранное"
+                            aria-label="В избранное"
+                        >
+                            <span data-ico="star-line"></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-body">
+                    <div id="now-icon" class="hero-icon"></div>
+                    <div class="hero-read">
+                        <div class="temp">
+                            <span id="now-temp">—</span
+                            ><span class="deg" id="now-unit">°C</span>
+                        </div>
+                        <div class="temp-note">температура воздуха</div>
+                        <div id="now-desc" class="cond"></div>
+                        <div id="now-feels" class="feels-now">
+                            <span>По ощущениям</span><b>—</b>
+                        </div>
+                        <div id="now-range" class="minmax"></div>
+                    </div>
+                </div>
+                <div id="advice" class="advice"></div>
+            </section>
+
+            <section class="panel reveal" id="hours-panel">
+                <div class="panel-head">
+                    <h2>Ближайшие часы</h2>
+                </div>
+                <div class="hours-controls">
+                    <label class="hours-ctrl">
+                        <span>Период</span>
+                        <select
+                            id="step-select"
+                            class="select"
+                            aria-label="Шаг прогноза"
+                        >
+                            <option value="1">1 час</option>
+                            <option value="3" selected>3 часа</option>
+                            <option value="6">6 часов</option>
+                        </select>
+                    </label>
+                    <label class="hours-ctrl">
+                        <span>Прогноз на</span>
+                        <select
+                            id="span-select"
+                            class="select"
+                            aria-label="На сколько часов вперёд показывать прогноз"
+                        >
+                            <option value="12">12 ч</option>
+                            <option value="24" selected>24 ч</option>
+                            <option value="48">48 ч</option>
+                        </select>
+                    </label>
+                    <div class="scroll-tools">
+                        <button
+                            id="hours-prev"
+                            class="tool small"
+                            type="button"
+                            aria-label="Прокрутить назад"
+                        >
+                            <span data-ico="left"></span>
+                        </button>
+                        <button
+                            id="hours-next"
+                            class="tool small"
+                            type="button"
+                            aria-label="Прокрутить вперёд"
+                        >
+                            <span data-ico="right"></span>
+                        </button>
+                    </div>
+                </div>
+                <div id="hours-strip" class="hours"></div>
+            </section>
+
+            <section class="panel reveal">
+                <div id="tiles" class="tiles"></div>
+
+                <div class="disc" id="disc-air" data-disc="air">
+                    <button
+                        class="disc-head"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="panel-air"
+                    >
+                        <span class="disc-ico" data-ico="humidity"></span>
+                        <span class="disc-title">Влажность и давление</span>
+                        <span class="disc-hint" id="air-hint"></span>
+                        <span class="chevron" data-ico="chevron"></span>
+                    </button>
+                    <div class="disc-body" id="panel-air">
+                        <div class="disc-inner">
+                            <div class="mini-grid" id="air-grid"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="disc" id="disc-sun" data-disc="sun">
+                    <button
+                        class="disc-head"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="panel-sun"
+                    >
+                        <span class="disc-ico" data-ico="sunrise"></span>
+                        <span class="disc-title">Солнце и облачность</span>
+                        <span class="disc-hint" id="sun-hint"></span>
+                        <span class="chevron" data-ico="chevron"></span>
+                    </button>
+                    <div class="disc-body" id="panel-sun">
+                        <div class="disc-inner">
+                            <div class="mini-grid" id="sun-grid"></div>
+                            <div class="sun-track" id="sun-track">
+                                <span class="sun-dot"></span>
+                            </div>
+                            <p class="sun-note" id="sun-note"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                class="disc disc-lg reveal"
+                id="disc-today"
+                data-disc="today"
+            >
+                <button
+                    class="disc-head"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="panel-today"
+                >
+                    <span class="disc-ico" data-ico="chart-temp"></span>
+                    <span class="disc-title">Графики от текущего момента</span>
+                    <span class="disc-hint" id="today-hint">далее 24 ч</span>
+                    <span class="chevron" data-ico="chevron"></span>
+                </button>
+                <div class="disc-body" id="panel-today">
+                    <div class="disc-inner">
+                        <div class="disc-pad">
+                            <div
+                                class="chart-host"
+                                data-chart-host="today"
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel reveal">
+                <div class="panel-head">
+                    <h2>Прогноз на 7 дней</h2>
+                    <button id="expand-all" class="pill" type="button">
+                        Раскрыть все
+                    </button>
+                </div>
+                <p class="panel-note">
+                    Минимум и максимум — температура воздуха. В таблице первый
+                    столбец температуры — воздух, второй — по ощущениям.
+                </p>
+                <div id="days-list" class="days"></div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-inner">
+                <div class="footer-grid">
+                    <section class="f-col">
+                        <div class="footer-brand">Meteo Star<span>*</span></div>
+                        <p class="f-text">
+                            Meteo Star* не использует cookies, не собирает
+                            персональные данные и не показывает рекламу. Все
+                            данные о погоде приходят напрямую от Open-Meteo, ваш
+                            IP не сохраняется.
+                        </p>
+                        <p class="f-dev">Разработчик <b>Nikolay Budnik</b></p>
+                    </section>
+
+                    <section class="f-col">
+                        <h3 class="f-title">
+                            <span data-ico="mail"></span> Контакты
+                        </h3>
+                        <div class="f-mail-row">
+                            <a href="mailto:i_vec@mail.ru" class="f-mail"
+                                >i_vec@mail.ru</a
+                            >
+                            <button
+                                type="button"
+                                id="copy-mail-btn"
+                                class="f-copy"
+                            >
+                                <span data-ico="copy"></span>
+                                Скопировать адрес
+                            </button>
+                        </div>
+                        <p class="f-note">
+                            Пишите по ошибкам, идеям и вопросам работы сайта —
+                            отвечу лично.
+                        </p>
+                    </section>
+
+                    <section class="f-col">
+                        <h3 class="f-title">
+                            <span data-ico="heart"></span> Поддержать проект
+                        </h3>
+                        <p class="f-note">
+                            Сайт бесплатный и без рекламы. Любая сумма помогает
+                            оплачивать домен, хостинг и развивать Meteo Star*
+                            дальше.
+                        </p>
+                        <div class="card-box">
+                            <div class="card-top">
+                                <span class="card-bank"
+                                    ><span data-ico="card"></span>
+                                    Сбербанк</span
+                                >
+                                <span class="card-type">перевод по номеру</span>
+                            </div>
+                            <div class="card-number" id="card-number">
+                                2202 2050 1318 0549
+                            </div>
+                            <button
+                                id="copy-card-btn"
+                                class="card-copy"
+                                type="button"
+                            >
+                                <span data-ico="copy"></span> Скопировать номер
+                                карты
+                            </button>
+                        </div>
+                        <p class="f-note f-thanks">Спасибо за поддержку 🙏</p>
+                    </section>
+                </div>
+
+                <div class="footer-bottom">
+                    <span id="updated-time"></span>
+                    <span
+                        >Данные:
+                        <a
+                            href="https://open-meteo.com/"
+                            target="_blank"
+                            rel="noopener"
+                            >Open-Meteo</a
+                        >
+                        (CC BY 4.0)</span
+                    >
+                    <span>© <span id="year"></span> Meteo Star*</span>
+                    <button id="top-btn" class="pill" type="button">
+                        <span data-ico="up"></span> Наверх
+                    </button>
+                </div>
+            </div>
+        </footer>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <noscript
+            ><p class="noscript">
+                Для работы сайта нужен включённый JavaScript.
+            </p></noscript
+        >
+    </body>
+</html>

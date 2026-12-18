@@ -1,0 +1,98 @@
+/* ============================================================
+   Meteo Star* — mobile.css
+   Подключается ПОСЛЕ style.css. Ничего не переписывает заново:
+   чинит липкую шапку, безопасные зоны, тач-цели, полосы прокрутки
+   и добавляет компактную строку текущей погоды при прокрутке.
+   ============================================================ */
+
+/* 2. Безопасные зоны выреза/домашней полосы */
+.bar-inner {
+    padding-top: calc(10px + var(--sa-t));
+    padding-left: max(12px, var(--sa-l));
+    padding-right: max(12px, var(--sa-r));
+}
+.footer {
+    padding-bottom: calc(28px + var(--sa-b));
+}
+
+.load-bar {
+    top: 0;
+}
+section[id],
+.panel {
+    scroll-margin-top: calc(var(--head-h) + 10px);
+}
+
+/* 3. Никакого случайного выделения и зума по двойному тапу */
+.tool,
+.pill,
+.select,
+.search-btn,
+.chip-name,
+.chip-x,
+.day-head,
+.disc-head,
+.sugg,
+.now-strip {
+    touch-action: manipulation;
+}
+.tool:active,
+.pill:active,
+.search-btn:active,
+.scroll-btn:active {
+    transform: scale(0.96);
+}
+.day-head:active,
+.disc-head:active {
+    background: var(--brand-soft);
+}
+
+.hours,
+.table-wrap,
+.suggestions {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+}
+.hours {
+    scroll-snap-type: x proximity;
+}
+.hour {
+    scroll-snap-align: start;
+}
+
+/* 7. График: вертикальный скролл страницы не перехватывается */
+.chart-canvas {
+    touch-action: pan-y;
+}
+
+/* 8. Телефон: компактные размеры */
+@media (max-width: 700px) {
+    .bar-inner {
+        gap: 8px;
+        padding-bottom: 9px;
+    }
+    .topbar.compact .bar-inner {
+        padding-top: calc(6px + var(--sa-t));
+        padding-bottom: 7px;
+    }
+    .suggestions {
+        max-height: min(300px, 42vh);
+    }
+
+    .day-prec {
+        flex-wrap: wrap;
+    }
+
+    .mini-row {
+        gap: 5px;
+    }
+    .footer-inner {
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .now-strip {
+        animation: none !important;
+    }
+}
