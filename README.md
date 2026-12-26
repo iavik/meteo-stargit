@@ -65,7 +65,7 @@
 
 ## 👤 Автор и поддержка
 
-Разработчик: **Nikolay Budnik** · Почта: [i_vec@mail.ru](mailto:i_vec@mail.ru)\
+Разработчик: **Nikolay Budnik** · Почта: [ia.vik@bk.ru](mailto:i_vec@mail.ru)\
 Если проект оказался полезным, вы можете поставить ⭐ репозиторию на GitHub.
 
 ---
